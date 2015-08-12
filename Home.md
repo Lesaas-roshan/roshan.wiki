@@ -27,7 +27,7 @@
 
 ###分布式调用框架                  
 *    jersey
-*    zookeeper
+*    [zookeeper](https://github.com/Lesaas-roshan/roshan/wiki/zookeeper)
 
 ###分布式文件服务                  
 *    tfs
