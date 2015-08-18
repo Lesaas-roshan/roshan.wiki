@@ -5,3 +5,5 @@ FIS 安装需要node的支持。在确认已经安装Node的情况下。可以�
 	Npm  install  –g  fis3
 进行安装。
 详细的可参考FIS官网的说明。Http://fis.baidu.com
+安装完成后执行如下命令
+`fis3 -v`
