@@ -1,3 +1,25 @@
+<br/>
+# github 编辑器使用说明
+Github&nbsp;使用的是Markdown进行文本编辑。
+编辑器的使用其实和咱们编写html代码相似，下面简要介绍下常用的编辑要求使用方法：<br/>
+1.换行在末尾加`<br/>`<br/>
+2.设定标题输入`＃`，个数代表标题级别。<br/>
+3.有序列表则使用数字接着一个英文句点：<br/>
+ <pre><code>1.one
+2.two
+3.three</code></pre>
+上面列表所产生的 HTML 标记为
+ <pre><code>`<ol>
+<li>Bird</li>
+<li>McHale</li>
+<li>Parish</li>
+</ol>`<code/></pre>
+4.输入代码<br/>
+要在 Markdown 中建立代码区块很简单，只要简单地缩进 4 个空格或是 1 个制表符就可以，例如，下面的输入：
+<pre><code>这是一个普通段落：
+    这是一个代码区块。</code></pre>
+[详细语法说明](http://wowubuntu.com/markdown/index.html)<br/>
+<br/>
 # 技术架构概括
 ### 反向代理                       
 *    [haproxy](https://github.com/Lesaas-roshan/roshan/wiki/Haproxy)
