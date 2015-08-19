@@ -116,7 +116,7 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 ###开发环境                       
 *    eclipse
 *    sublime
-*    jdk
+*    jvm
 
 ###移动端                             
 *    h5
