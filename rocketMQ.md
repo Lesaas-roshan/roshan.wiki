@@ -1,7 +1,7 @@
 
-##RocketMQ是什么？
+##rocketMQ是什么？
 引用官方描述：<br/>
-RocketMQ是一款分布式、队列模型的消息中间件，具有以下特点：<br/>
+rocketMQ是一款分布式、队列模型的消息中间件，具有以下特点：<br/>
 
 支持严格的消息顺序<br/>
 支持Topic与Queue两种模式<br/>
@@ -10,7 +10,7 @@ RocketMQ是一款分布式、队列模型的消息中间件，具有以下特点
 同时支持Push与Pull方式消费消息<br/>
 历经多次天猫双十一海量消息考验<br/>
 
-RocketMQ是纯java编写，基于通信框架Netty。<br/>
+rocketMQ是纯java编写，基于通信框架Netty。<br/>
 
 ##rocketMQ安装和配置
 ###安装
