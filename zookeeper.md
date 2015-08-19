@@ -1,5 +1,9 @@
 ##Watcher机制
 ###客户端注册Watcher
+客户端注册Watcher的流程可以分为以下几个步骤。<br/>
+1.调用客户端API传入Watcher对象<br/>
+2.客户端标记request，并封装到WatcherRegistration。<br>
+3.向服务端发送request</br>
 ###服务端处理 Watcher
 ###客户端回调Watcher
 ## 常见问题
