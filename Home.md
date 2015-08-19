@@ -40,6 +40,7 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 *    mybatis
 *    quartz
 *    sitemesh
+*    iReport
 
 ###前端框架                        
 *    jquery
