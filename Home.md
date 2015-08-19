@@ -9,7 +9,7 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 2.two
 3.three</code></pre>
 上面列表所产生的 HTML 标记为
- <pre><code>`<ol>
+<pre><code>`<ol>
 <li>Bird</li>
 <li>McHale</li>
 <li>Parish</li>
@@ -51,6 +51,7 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 ###分布式调用框架                  
 *    jersey
 *    [zookeeper](https://github.com/Lesaas-roshan/roshan/wiki/zookeeper)
+*    dubbo
 
 ###分布式文件服务                  
 *    tfs
