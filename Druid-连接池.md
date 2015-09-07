@@ -7,7 +7,8 @@
            linux系统:操作类似。<br/>
     2. 修改数据源配置：<br/>
 
-           U:<property name="filters" value="config" /><br />
-           A:<property name="connectionProperties" value="config.decrypt=true" /><br />
+           U:<property name="filters" value="config" />
+           A:<property name="connectionProperties" value="config.decrypt=true" />
+
     3. 测试。<br />
 
