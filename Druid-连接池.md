@@ -1,11 +1,11 @@
-一、数据库密码加密(使用内置加密算法)
-     1.运行加密类，加密密码
+**一、数据库密码加密(使用内置加密算法)**
+     ### 1. 运行加密类，加密密码
            windows系统：
                   ①进入命令控制台(cmd)，进入到druid-x.x.x.jar的目录。
                   ②执行：java -cp druid-x.x.x.jar com.alibaba.druid.filter.config.ConfigTools you_password(你的密码)。
                   ③将输出的字符串拷贝至你的配置文件中，此字符串就为该密码加密后的字符串。
            linux系统:操作类似。
-     2.修改数据源配置：
+     ### 2. 修改数据源配置：
            U:<property name="filters" value="config" />
            A:<property name="connectionProperties" value="config.decrypt=true" />
-     3.测试。
+     ### 3. 测试。
