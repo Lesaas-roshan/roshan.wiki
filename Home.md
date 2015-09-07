@@ -41,7 +41,7 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 *    quartz
 *    sitemesh
 *    iReport
-*    Druid
+*    [Druid](https://github.com/Lesaas-roshan/roshan/wiki/Druid-%E8%BF%9E%E6%8E%A5%E6%B1%A0)
 *    ===================
 *    python
 *    flask
