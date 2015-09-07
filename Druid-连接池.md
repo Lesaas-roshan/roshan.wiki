@@ -6,7 +6,10 @@
                   ③将输出的字符串拷贝至你的配置文件中，此字符串就为该密码加密后的字符串。<br/>
            linux系统:操作类似。<br/>
     2. 修改数据源配置：<br/>
-           U:<property name="filters" value="config" /><br/>
-           A:<property name="connectionProperties" value="config.decrypt=true" /><br/>
+
+           U:<property name="filters" value="config" />
+
+           A:<property name="connectionProperties" value="config.decrypt=true" />
+
     3. 测试。<br/>
 
