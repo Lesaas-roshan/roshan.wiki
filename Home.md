@@ -45,6 +45,11 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 *    ===================
 *    python
 *    flask
+*    ===================
+*    ruby
+*    ruby on rails
+*    ===================
+*    nodejs
 
 ###前端框架                        
 *    jquery
@@ -63,6 +68,7 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 
 ###消息中间件                      
 *   [rocketMQ](https://github.com/Lesaas-roshan/roshan/wiki/rocketMQ)
+*   kafka
 
 ###网络通讯框架
 *   netty
