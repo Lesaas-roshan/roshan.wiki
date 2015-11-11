@@ -11,7 +11,8 @@ rocketMQ是一款分布式、队列模型的消息中间件，具有以下特点
 历经多次天猫双十一海量消息考验<br/>
 
 rocketMQ是纯java编写，基于通信框架Netty。<br/>
-
+##专业术语
+###[专业术语](https://github.com/keeping-action/spring-rocketMQ/wiki/专业术语)
 ##rocketMQ安装和配置
 ###安装
 1.下载最新的jdk和rocketMq包，并保存到指定位置，我保存在 `/home`下。<br/>
