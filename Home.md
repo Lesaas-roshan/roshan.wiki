@@ -86,15 +86,16 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 
 ###集中化的日志管理                
 *    logstash
-*    elasticsearch
 
 ###全文检索
 *    solr
+*    elasticsearch
 
-###性能测试                       
+###性能测试 
+*    roadrunner                      
 *    jmeter
+*    visualVM
 *    javasimon
-*    node.js
 *    sysstat
 *    nmon
 
