@@ -54,9 +54,11 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 ###前端框架                        
 *    jquery
 *    bootstrap
-*    [fis](https://github.com/Lesaas-roshan/roshan/wiki/FIS%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8)
 *    reactjs
 *    javascript
+*    [fis](https://github.com/Lesaas-roshan/roshan/wiki/FIS%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8)
+*    webpack
+*    gulp
 
 ###分布式调用框架                  
 *    jersey
@@ -130,6 +132,9 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 *    eclipse
 *    sublime
 *    jvm
+
+###持续集成管理
+*    jenkins
 
 ###移动端                             
 *    h5
