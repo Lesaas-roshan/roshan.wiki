@@ -130,6 +130,7 @@ Github&nbsp;使用的是Markdown进行文本编辑。
 
 ###开发环境                       
 *    eclipse
+*    idea
 *    sublime
 *    jvm
 
