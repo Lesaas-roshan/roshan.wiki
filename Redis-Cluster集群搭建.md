@@ -71,30 +71,40 @@ a4616441a6f54fdd82971e9b109f02db4522b165 127.0.0.1:7005 master - 0 1461222806815
 ```
 采用命令行的方法进行槽分配时，有一点不太友好，就是你如需要一一指出分配给改节点的所有槽，这一点太麻烦了，要是改节点分配的槽过多，有好几百的话，就会很麻烦。但是还有一种简便的方法，就是修改nodes.conf的槽区间。
 ### 二、使用redis-trib.rb
-redis-trib运行在ruby环境中，需要安装ruby。关于redis-trib的安装可[参考](http://blog.5ibc.net/p/29446.html)
-#### 1.构建集群
+
+#### 1.安装redis-trib
+redis-trib运行在ruby环境中，需要安装ruby。安装的过程如下。依次执行如下命令，即可完成安装。
 
 ```shell
-./src/redis-trilb.rdb -create --replicas 1 127.0.0.1:7000 127.0.0.1:7001 127.0.0.1:7002 127.0.0.1:7003 127.0.0.1:7004 127.0.0.1:7005
+  [root@redis1 src]# yum install ruby
+  [root@redis1 src]# yum install rubygems
+  [root@redis1 src]# gem install redis
+   
+```
+
+#### 2.构建集群
+
+```shell
+[root@redis1 src]#./src/redis-trilb.rdb -create --replicas 1 127.0.0.1:7000 127.0.0.1:7001 127.0.0.1:7002 127.0.0.1:7003 127.0.0.1:7004 127.0.0.1:7005
 ```
 - 选项–replicas 1 表示我们希望为集群中的每个主节点创建一个从节点
 - 后面的ip:port列表，都遵循主机1:主机1端口 从机1:从机1端口 主机2:主机1端口 从机2:从机1端口...的规则。
 
 
-#### 2.新增节点
+#### 3.新增节点
 
 ```shell
-./src/redis-trilb.rdb add-node 127.0.0.1:7006 127.0.0.1:7000
+[root@redis1 redis-3.0.0]# ./src/redis-trilb.rdb add-node 127.0.0.1:7006 127.0.0.1:7000
 ```
 - 127.0.0.1:7006是新增的节点
 - 127.0.0.1:7000是集群中的任意一个节点。
 
 通过查看cluster nodes list 可以发现此时新增的节点（192.168.6.4:7000）还没有分配槽。
 
-#### 3.分配槽
+#### 4.分配槽
 
 ```shell
-   ./src/redis-trib.rb reshard 127.0.0.1:7006
+   [root@redis1 src]#./src/redis-trib.rb reshard 127.0.0.1:7006
 ```
 输入以上内容后，在客户端会出现以下信息
 
@@ -110,30 +120,30 @@ Do you want to proceed with the proposed reshard plan (yes/no)? yes //确认重�
 ```
 完成以上操作后，一个新的并可以正常使用的节点就添加到集群中去了。
 
-#### 4. 给新增的节点添加从节点
+#### 5. 给新增的节点添加从节点
 
 ```shell
-./redis-trib.rb add-node --slave --master-id 711e17d3f8b0a107d9b4b88ce920c06e4e3a85cb 127.0.0.1:7007 127.0.0.1:7000
+[root@redis1 redis-3.0.0]#./src/redis-trib.rb add-node --slave --master-id 711e17d3f8b0a107d9b4b88ce920c06e4e3a85cb 127.0.0.1:7007 127.0.0.1:7000
 ```
 - 711e17d3f8b0a107d9b4b88ce920c06e4e3a85cb 是前面添加的节点，可以通过cluster nodes 查看
 - 127.0.0.1:7007 是新增的从节点
 - 127.0.0.1:7000为集群中任意一个节点即可
 
-#### 5. 删除节点
-##### 5.1 删除从节点
+#### 6. 删除节点
+##### 6.1 删除从节点
 
 ```shell
-   ./src/redis-trib.rb del-node 127.0.0.1:7007 '0f4c5f090f573d9465a7c0542e9632ecd831080b'
+   [root@redis1 redis-3.0.0]#./src/redis-trib.rb del-node 127.0.0.1:7007 '0f4c5f090f573d9465a7c0542e9632ecd831080b'
 ```
 - 127.0.0.1:7007 待删除的节点
 - 0f4c5f090f573d9465a7c0542e9632ecd831080b  待删除的节点id
 
-##### 5.2 删除主节点
+##### 6.2 删除主节点
 
-###### 5.2.1 重新分配槽
+###### 6.2.1 重新分配槽
 删除主节点之前，需要重新分配槽，把待删除节点的槽移动到别的节点上去
 ```shell
-    ./src/redis-trib.rb reshard 127.0.0.1:7006 (待删除节点的)
+    [root@redis1 redis-3.0.0]#./src/redis-trib.rb reshard 127.0.0.1:7006 (待删除节点的)
 ```
 输入以上命令后控制台会出现以下内容
 
@@ -148,17 +158,17 @@ Source node #1:03ccad2ba5dd1e062464bc7590400441fafb63f2 //被删除master的node
 Source node #2:done
 Do you want to proceed with the proposed reshard plan (yes/no)? yes //取消slot后，reshard
 ```
-###### 5.2.2 删除节点
+###### 6.2.2 删除节点
 
 ```shell
-./redis-trib.rb del-node 127.0.0.1:7006 '711e17d3f8b0a107d9b4b88ce920c06e4e3a85cb'
+[root@redis1 redis-3.0.0]# ./src/redis-trib.rb del-node 127.0.0.1:7006 '711e17d3f8b0a107d9b4b88ce920c06e4e3a85cb'
 ```
 - 127.0.0.1:7006 待删除的主节点
 - 711e17d3f8b0a107d9b4b88ce920c06e4e3a85cb  待删除的节点id
 
-#### 6.检测状态
+#### 7.检测状态
 通过以下命令可以检测当前集群的分布状态
 ```shell
-     ./src/redis-trib.rb check 127.0.0.1:7000
+     [root@redis1 redis-3.0.0]# ./src/redis-trib.rb check 127.0.0.1:7000
 ```
 - 127.0.0.1:7000集群中的任意节点
